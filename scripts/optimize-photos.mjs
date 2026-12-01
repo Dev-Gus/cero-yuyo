@@ -17,6 +17,11 @@ const pairs = [
   ['trabajo6-antes.webp', 'trabajo6-despues.webp'],
   ['trabajo8-antes.webp', 'trabajo8-despues.webp'],
 ];
+const services = [
+  ['trabajo4-despues.jpg', 'service-lawn.webp'],
+  ['bordes.jpeg', 'service-edging.webp'],
+  ['poda-lavanda.jpeg', 'service-pruning.webp'],
+];
 
 async function verifyImage(file) {
   const bytes = await readFile(file);
@@ -75,8 +80,16 @@ if (process.argv.includes('--verify-dist')) {
   const images = await verifyDirectory(path.join(root, 'dist'));
   assert.ok(images.length > 0, 'No built images found; run npm run build first.');
   console.log(JSON.stringify({ mode: 'verify-dist', images, verifiedImages: images.length, metadata: 'EXIF/GPS/ICC/XMP/IPTC absent' }, null, 2));
+} else if (process.argv.includes('--services')) {
+  assert.equal(process.argv.length, 3, 'Usage: node scripts/optimize-photos.mjs --services');
+  // Service crops live in CSS. Reuse the existing job4 assets without regenerating them.
+  for (const [original] of services) await stat(path.join(originals, original));
+  await mkdir(output, { recursive: true });
+  const images = [];
+  for (const [original, name] of services) images.push(await optimize(original, name, 1200));
+  console.log(JSON.stringify({ mode: 'services', quality, images, totalBytes: images.reduce((sum, image) => sum + image.bytes, 0) }, null, 2));
 } else {
-  assert.equal(process.argv.length, 2, 'Usage: node scripts/optimize-photos.mjs [--verify-dist]');
+  assert.equal(process.argv.length, 2, 'Usage: node scripts/optimize-photos.mjs [--services | --verify-dist]');
   // Validate the entire selection before overwriting any processed copy. Never crop or stretch a pair.
   const dimensions = [];
   await stat(path.join(originals, hero.original));

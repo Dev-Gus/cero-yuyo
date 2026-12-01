@@ -10,4 +10,4 @@ interface Props {
 const { label, variant = 'button' } = Astro.props;
 ---
 
-<a class={variant === 'number' ? 'phone-link' : 'button'} href={whatsappUrl()}><ChatIcon /><span>{label}</span></a>
+<a class={variant === 'number' ? 'phone-link' : 'button whatsapp-button'} href={whatsappUrl()}><ChatIcon /><span>{label}</span></a>

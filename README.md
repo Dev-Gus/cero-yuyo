@@ -41,7 +41,7 @@ La conexión Git de Cloudflare usa este repositorio. Para un despliegue manual a
 
 ## Alcance actual
 
-Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`), sin JavaScript cliente ni dependencias nuevas. La página incluye servicios, proceso, presentación de Gustavo y contacto exclusivo por WhatsApp.
+Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`), sin JavaScript cliente. Archivo Black se sirve localmente como WOFF2 latino, con preload y font-display swap, solo para títulos; el cuerpo mantiene la fuente de sistema. La página incluye servicios, proceso, presentación de Gustavo y contacto exclusivo por WhatsApp.
 
 - Texto y tipos: `src/data/site.ts`.
 - Enlace compartido de WhatsApp: `src/lib/whatsapp.ts` y `src/components/WhatsAppLink.astro`.
@@ -49,7 +49,7 @@ Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`), sin
 - `heroImage` es opcional; si no existe, no se genera una imagen ni un contenedor vacío.
 - `jobs` contiene los pares reales trabajo1, trabajo3, trabajo6 y trabajo8, en ese orden. Trabajos y su enlace del footer solo se generan si hay al menos una pareja completa.
 - `noindex` sigue activo hasta que el contador responda si hace falta registrarse antes de publicitar. El único interruptor está documentado abajo.
-- La cabecera compartida incluye canonical, Open Graph, Twitter y un bloque JSON-LD LocalBusiness con los cinco servicios reales. No hay analítica.
+- La cabecera compartida incluye canonical, Open Graph, Twitter y un bloque JSON-LD LocalBusiness con los cuatro servicios actuales. No hay analítica.
 
 Los archivos locales de verificación se guardan en `.qa/`, ignorado por Git. Lighthouse se ejecuta como herramienta temporal, sin modificar las dependencias del proyecto.
 
@@ -109,3 +109,11 @@ La selección revisada está fijada en el script: `hero.jpg`; `trabajo1-antes.jp
 Se aplica primero la orientación EXIF y se exporta WebP con calidad 78, effort 6 y smart subsampling. El hero tiene un máximo de 1600px de ancho y las parejas un máximo de 1200px, sin agrandar originales más chicos. Cada pareja conserva su proporción y comparte dimensiones; si las proporciones originales difieren, el script se detiene antes de escribir copias. No recorta ni estira.
 
 Ambos comandos del script imprimen un informe JSON con dimensiones, bytes y ausencia de EXIF/GPS, ICC, XMP e IPTC. El modo `--verify-dist` revisa todas las imágenes que se van a servir, incluidas las variantes responsivas y el favicon. Astro genera atributos width/height; el hero mantiene carga eager y prioridad alta, y las parejas carga lazy. Las únicas leyendas visibles son «Antes» y «Después»; las descripciones opcionales siguen vacías.
+
+Para regenerar únicamente las tres fotos de las tarjetas de servicios:
+
+```sh
+node scripts/optimize-photos.mjs --services
+```
+
+Este modo lee `trabajo4-despues.jpg`, `bordes.jpeg` y `poda-lavanda.jpeg`; genera `service-lawn.webp`, `service-edging.webp` y `service-pruning.webp` con la misma configuración de Sharp y ancho máximo 1200px. Los encuadres se hacen solo con CSS. La tarjeta de desmalezado reutiliza los archivos y las variantes de Astro de `job4-before.webp` y `job4-after.webp`; este comando no los regenera. La foto de lavanda se usa solo en servicios. `cesped-cortado.jpeg` no forma parte de la selección solicitada.

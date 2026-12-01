@@ -8,6 +8,9 @@ import job3Before from '../assets/photos/job3-before.webp';
 import job3After from '../assets/photos/job3-after.webp';
 import job4Before from '../assets/photos/job4-before.webp';
 import job4After from '../assets/photos/job4-after.webp';
+import lawn from '../assets/photos/service-lawn.webp';
+import edging from '../assets/photos/service-edging.webp';
+import pruning from '../assets/photos/service-pruning.webp';
 
 // Keep false until the accountant confirms whether registration is required to advertise.
 export const INDEXABLE = false;
@@ -36,6 +39,24 @@ interface ContentItem {
   text: string;
 }
 
+interface Service extends ContentItem {
+  media:
+    | { kind: 'photo'; image: SiteImage; crop: 'lawn' | 'edging' | 'pruning' }
+    | { kind: 'comparison'; before: SiteImage; after: SiteImage };
+}
+
+const fourthJob: Job = {
+  before: {
+    src: job4Before,
+    alt: 'Antes: pasto alto y montones de vegetación cortada junto a un alambrado.',
+  },
+  after: {
+    src: job4After,
+    alt: 'Después: terreno con pasto corto y restos de vegetación junto al alambrado, con un campo al fondo.',
+  },
+  description: '',
+};
+
 interface SiteContent {
   name: string;
   title: string;
@@ -44,9 +65,9 @@ interface SiteContent {
   headerButton: string;
   photoButton: string;
   whatsapp: { number: string; message: string };
-  hero: { eyebrow: string; heading: string; text: string };
+  hero: { heading: string; subtitle: string; text: string };
   heroImage?: SiteImage;
-  services: { heading: string; items: ContentItem[] };
+  services: { heading: string; items: Service[] };
   process: { heading: string; steps: ContentItem[] };
   jobsHeading: string;
   jobsIntro: string;
@@ -61,7 +82,7 @@ export const site: SiteContent = {
   name: 'Cero Yuyo',
   title: 'Cero Yuyo | Corte de pasto y jardinería en Tacuarembó',
   description:
-    'Corte de pasto, poda, bordeado, limpieza y jardinería en la ciudad de Tacuarembó, Uruguay. Mandame una foto del terreno y te paso el presupuesto gratis.',
+    'Corte de pasto, bordeado, desmalezado, poda y jardinería en la ciudad de Tacuarembó, Uruguay. Mandame una foto del terreno y te paso el presupuesto gratis.',
   skipLink: 'Saltar al contenido',
   headerButton: 'Escribime',
   photoButton: 'Mandame una foto del terreno',
@@ -71,8 +92,8 @@ export const site: SiteContent = {
       'Hola, vi la web de Cero Yuyo. Quiero un presupuesto para mi terreno en Tacuarembó. Te mando una foto.',
   },
   hero: {
-    eyebrow: 'Cero Yuyo · Tacuarembó',
-    heading: 'Corte de pasto y jardinería en Tacuarembó',
+    heading: 'Cero Yuyo',
+    subtitle: 'Corte de pasto y jardinería en Tacuarembó.',
     text: 'Mandame una foto del terreno y te paso el presupuesto gratis.',
   },
   heroImage: {
@@ -82,14 +103,38 @@ export const site: SiteContent = {
   services: {
     heading: 'Qué hago',
     items: [
-      { title: 'Corte de pasto', text: 'Patios, jardines y terrenos de la ciudad.' },
-      { title: 'Bordeado', text: 'Bordes prolijos junto a veredas, paredes y canteros.' },
-      { title: 'Limpieza de terrenos', text: 'Saco los yuyos y dejo el terreno limpio.' },
+      {
+        title: 'Corte de pasto',
+        text: 'Patios, jardines y terrenos de la ciudad.',
+        media: {
+          kind: 'photo',
+          crop: 'lawn',
+          image: { src: lawn, alt: 'Jardín con césped corto y parejo frente a una casa.' },
+        },
+      },
+      {
+        title: 'Bordeado',
+        text: 'Bordes prolijos junto a veredas, paredes y canteros.',
+        media: {
+          kind: 'photo',
+          crop: 'edging',
+          image: { src: edging, alt: 'Borde recto y prolijo entre el pasto y la tierra.' },
+        },
+      },
+      {
+        title: 'Desmalezado',
+        text: 'Saco el yuyo alto de terrenos, patios y canteros y lo dejo limpio.',
+        media: { kind: 'comparison', before: fourthJob.before, after: fourthJob.after },
+      },
       {
         title: 'Poda de arbustos y árboles chicos',
         text: 'Para mantener el jardín prolijo y cuidado.',
+        media: {
+          kind: 'photo',
+          crop: 'pruning',
+          image: { src: pruning, alt: 'Arbusto de lavanda podado con forma redondeada.' },
+        },
       },
-      { title: 'Canteros y plantaciones', text: 'Limpio canteros y hago plantaciones chicas.' },
     ],
   },
   process: {
@@ -130,7 +175,7 @@ export const site: SiteContent = {
       },
       after: {
         src: job2After,
-        alt: 'Después: pasto cortado alrededor de canteros con flores en el jardín.',
+        alt: 'Después: pasto cortado alrededor de las flores en el jardín.',
       },
       description: '',
     },
@@ -145,17 +190,7 @@ export const site: SiteContent = {
       },
       description: '',
     },
-    {
-      before: {
-        src: job4Before,
-        alt: 'Antes: pasto alto y montones de vegetación cortada junto a un alambrado.',
-      },
-      after: {
-        src: job4After,
-        alt: 'Después: terreno con pasto corto y restos de vegetación junto al alambrado, con un campo al fondo.',
-      },
-      description: '',
-    },
+    fourthJob,
   ],
   about: {
     heading: 'Quién soy',

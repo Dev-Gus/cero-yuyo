@@ -2,40 +2,38 @@
 
 ## Dirección
 
-Sitio cálido, limpio y práctico para un servicio local. Diseño mobile first, tipografía de sistema, títulos fuertes y texto directo. Sin fuentes externas, animaciones ni dependencias nuevas.
+Sitio fuerte y directo, mobile first, con fotografías reales. Archivo Black latino WOFF2 autoalojado, preloaded y con font-display swap, exclusivamente en títulos. El cuerpo conserva la tipografía de sistema. Sin JavaScript cliente.
 
 ## Tokens y contraste
 
-Todos los tokens están centralizados en `src/styles/global.css`:
+Los tokens están centralizados en `src/styles/global.css`:
 
-- Fondo crema: `#F6F4EC`.
-- Texto: `#1B2A1F`; contraste sobre crema: **13,65:1**.
-- Verde profundo principal: `#1F5A2E`; contraste con crema: **7,45:1** en ambas direcciones.
-- Acento lima: `#A8D13E`, exclusivamente decorativo. Su contraste sobre crema es 1,61:1, por lo que no se usa para texto ni indicadores de foco.
-- Contenedor único: máximo de `70rem`, con márgenes adaptables.
-- Espaciado de secciones y radios compartidos, definidos junto a los colores.
+- Fondo crema: `#F6F4EC`; texto `#1B2A1F`.
+- Verde principal existente: `#1F5A2E`, también theme-color.
+- Amarillo `#F4C430`, solo para botones principales de WhatsApp y etiquetas Antes/Después, siempre con texto verde principal.
+- Contraste amarillo/verde: **4,99:1**, superior al mínimo de 4,5:1.
+- Verde profundo `#163F22` para el proceso, con texto blanco y numerales verde pálido `#C5DBB9`.
+- Footer `#12351C`, un tono más oscuro que el cierre verde.
+- Contenedor máximo `70rem`, márgenes fluidos y radio compartido `1.25rem`.
 
-Las combinaciones de texto, botones, hover y foco superan WCAG AA. El foco usa verde sobre crema y crema sobre el hero verde. Los botones comparten un componente y una clase; en el hero se invierten los mismos colores.
+El foco es verde sobre crema y crema sobre fondos verdes. Botones y enlaces de teléfono conservan objetivos táctiles de al menos 44px. El amarillo no se usa como texto sobre fondos claros.
 
 ## Composición y accesibilidad
 
-- Encabezado con nombre de texto, marca decorativa compartida de tres hojas de pasto y botón a WhatsApp. Marca de altura de mayúsculas; mismo dibujo en el favicon SVG. En el footer se apoya sobre crema para conservar los colores de las hojas.
-- Hero de fondo verde, texto crema y una línea pequeña lima. Texto a la izquierda y foto del propietario con su bordeadora a la derecha desde 1024px; texto primero y foto debajo en móvil. Foto completa, sin recorte, con los radios compartidos. `heroImage?: SiteImage` usa `src` con metadata de Astro y `alt`; si falta, no deja contenedor vacío. Astro Image genera dimensiones y tamaños responsivos; carga eager con prioridad alta para el hero.
-- Cinco servicios como lista simple; dos columnas donde hay espacio, con el último ocupando la fila completa, y una en pantallas pequeñas. Nota centrada debajo.
-- Proceso como lista ordenada; tres columnas en escritorio y una en móvil.
-- Cierre centrado, ancho de lectura limitado y fondo de mezcla de 6% verde con crema, sin cambiar la paleta. Número como enlace con objetivo táctil mínimo de 44px.
-- Footer verde con texto crema, navegación interna y WhatsApp; dos columnas en escritorio, una centrada en móvil. Foco crema sobre verde. Contraste de texto verde sobre el fondo del cierre: 6,80:1.
-- Botones y números reutilizan WhatsAppLink, con un icono de conversación decorativo compartido, sin logo oficial. Head común para inicio y 404.
-- `jobs: Job[]` contiene pares `before`/`after` (imagen importada y alt) y una descripción opcional vacía. Trabajos recientes se ubica entre Cómo trabajo y Quién soy, con la introducción suministrada. Cada pareja queda lado a lado desde 768px y apilada en móvil, sin recortar las fotos, con etiquetas visibles «Antes»/«Después» en crema y verde. Imágenes responsivas de Astro con carga lazy. La sección completa y su enlace «Trabajos» del footer solo existen si hay al menos una pareja completa; la descripción solo se renderiza si tiene contenido.
-- Un H1, jerarquía de títulos, regiones con nombre, foco visible y enlace de salto «Saltar al contenido». Esta etiqueta funcional acompaña el enlace de accesibilidad solicitado; el texto comercial es el suministrado.
-- Contenido estático disponible sin JavaScript y sin scripts de cliente.
+- Encabezado, marca de pasto, enlace de salto y navegación del footer conservados.
+- Hero verde: H1 blanco CERO / YUYO, dos líneas, tamaño fluido; subtítulo y línea de presupuesto suministrados. Foto completa de Gustavo, a la derecha desde 1024px y debajo en móvil, eager y fetchpriority high.
+- Cuatro tarjetas con imagen arriba, títulos fuertes y texto suministrado; dos columnas desde 768px y una debajo. Media 16/10, overflow hidden y radio compartido. Hover translateY(-2px) y sombra solo con hover disponible y sin preferencia de movimiento reducido.
+- Corte: center top, scale(1.3), origen center top. Bordeado: 40% 55%, scale(1.15), origen 40% 55%. Poda: 55% 55%, scale(1.3), mismo origen. Solo encuadre CSS, sin recortes destructivos.
+- Desmalezado: las dos imágenes existentes de job4, lado a lado también en móvil, gap 0.25rem, etiquetas amarillas; posiciones 30% center y 55% center, sin zoom. Reutiliza los alt y las variantes WebP de la galería.
+- Proceso en banda verde profunda, con numerales grandes verde pálido. Contenido intacto.
+- Trabajos recientes sobre crema: cuatro parejas originales, fotos completas y etiquetas amarillas. Mantiene introducción, orden y descripciones vacías; un alt se ajustó para retirar una mención de servicio eliminada.
+- Quién soy sobre crema, con título grande y texto intacto. Cierre verde con botón amarillo y teléfono; footer más oscuro, con Sitio por Tacuara Lab.
+- Astro Image genera WebP responsivos con width/height; todas las fotos salvo el hero tienen loading lazy.
 
 ## Contenido y contacto
 
-El texto está centralizado en `src/data/site.ts`. `src/lib/whatsapp.ts` construye un único enlace con `encodeURIComponent`; todos los botones usan `WhatsAppLink.astro`.
-
-El área de atención es únicamente la ciudad de Tacuarembó. No se agregan precios, testimonios ni otros servicios. Solo se publican las fotografías reales seleccionadas y revisadas por privacidad: hero y pares originales 1, 3, 6 y 8. Los originales quedan en `photos-originals/`, ignorados; se usan únicamente copias WebP sin metadata en `src/assets/photos/`. Tacuara Lab aparece como texto, sin enlace.
+Texto y tipos en `src/data/site.ts`. Cuatro servicios actuales compartidos con el catálogo JSON-LD. `src/lib/whatsapp.ts` construye el enlace único; número y mensaje se conservan. Fotografías originales privadas e ignoradas; solo copias WebP sin metadata se publican. La lavanda aparece exclusivamente en servicios, sin leyenda ni referencia a clientes.
 
 ## Indexación
 
-`noindex` está activo en inicio y 404 hasta que el contador responda. Debe retirarse antes de promocionar el sitio. Se omite canonical porque la configuración no contiene una URL completa de Workers. No se agregan datos estructurados, imagen social ni analítica.
+`INDEXABLE=false` sigue intacto. Inicio y 404 conservan noindex, no se genera sitemap. Canonical, Open Graph, Twitter y JSON-LD mantienen la URL pública de Workers; solo se actualizó la descripción solicitada. Sin analítica.

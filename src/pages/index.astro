@@ -5,6 +5,7 @@ import LogoMark from '../components/LogoMark.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
+import displayFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 
 const jobs = site.jobs.filter((job) => job.before?.src && job.after?.src);
 const hasJobs = jobs.length > 0;
@@ -14,6 +15,7 @@ const hasJobs = jobs.length > 0;
 <html lang="es">
   <head>
     <PageHead title={site.title} description={site.description} isHome />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip-link button" href="#contenido">{site.skipLink}</a>
@@ -23,11 +25,10 @@ const hasJobs = jobs.length > 0;
     </header>
 
     <main id="contenido" tabindex="-1">
-      <div class="container">
-        <section class:list={['hero', { 'hero-with-photo': site.heroImage }]} aria-labelledby="hero-title">
+        <section class:list={['hero container', { 'hero-with-photo': site.heroImage }]} aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow">{site.hero.eyebrow}</p>
-            <h1 id="hero-title">{site.hero.heading}</h1>
+            <h1 id="hero-title">{site.hero.heading.split(' ').map((word, index) => <>{index > 0 && ' '}<span>{word}</span></>)}</h1>
+            <p class="hero-subtitle">{site.hero.subtitle}</p>
             <p class="hero-description">{site.hero.text}</p>
             <WhatsAppLink label={site.photoButton} />
           </div>
@@ -47,19 +48,58 @@ const hasJobs = jobs.length > 0;
           )}
         </section>
 
-        <section id="que-hago" class="section services" aria-labelledby="services-title">
+        <section id="que-hago" class="section services container" aria-labelledby="services-title">
           <h2 id="services-title">{site.services.heading}</h2>
           <ul class="service-list">
             {site.services.items.map((item) => (
-              <li>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+              <li class="service-card">
+                {item.media.kind === 'photo' ? (
+                  <div class:list={['service-media', `service-media-${item.media.crop}`]}>
+                    <Image
+                      src={item.media.image.src}
+                      alt={item.media.image.alt}
+                      width={item.media.image.src.width}
+                      height={item.media.image.src.height}
+                      widths={[400, 640, 800, 1200]}
+                      sizes="(min-width: 1218px) 544px, (min-width: 768px) calc(46vw - 1rem), calc(100vw - 2rem)"
+                      format="webp"
+                      quality={80}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : (
+                  <div class="service-media service-comparison">
+                    {[{ image: item.media.before, label: 'Antes', position: 'before' }, { image: item.media.after, label: 'Después', position: 'after' }].map(({ image, label, position }) => (
+                      <figure class={`service-comparison-${position}`}>
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.src.width}
+                          height={image.src.height}
+                          widths={[360, 540, 720, 1080]}
+                          sizes="(min-width: 1218px) 270px, (min-width: 768px) calc(23vw - 0.5rem), calc(50vw - 1rem)"
+                          format="webp"
+                          quality={80}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <figcaption class="job-label">{label}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+                <div class="service-copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
         <section id="como-trabajo" class="section process" aria-labelledby="process-title">
+          <div class="container">
           <h2 id="process-title">{site.process.heading}</h2>
           <ol class="step-list">
             {site.process.steps.map((step) => (
@@ -69,10 +109,11 @@ const hasJobs = jobs.length > 0;
               </li>
             ))}
           </ol>
+          </div>
         </section>
 
         {hasJobs && (
-          <section id="trabajos" class="section jobs" aria-labelledby="jobs-title">
+          <section id="trabajos" class="section jobs container" aria-labelledby="jobs-title">
             <h2 id="jobs-title">{site.jobsHeading}</h2>
             <p class="jobs-intro">{site.jobsIntro}</p>
             <div class="job-list">
@@ -113,12 +154,13 @@ const hasJobs = jobs.length > 0;
           </section>
         )}
 
-        <section id="quien-soy" class="section about" aria-labelledby="about-title">
+        <section id="quien-soy" class="section about container" aria-labelledby="about-title">
           <h2 id="about-title">{site.about.heading}</h2>
           <p>{site.about.text}</p>
         </section>
 
         <section class="contact" aria-labelledby="contact-title">
+          <div class="container contact-inner">
           <div class="contact-copy">
             <h2 id="contact-title">{site.contact.heading}</h2>
           </div>
@@ -126,8 +168,8 @@ const hasJobs = jobs.length > 0;
             <WhatsAppLink label={site.photoButton} />
             <WhatsAppLink label={site.contact.phone} variant="number" />
           </div>
+          </div>
         </section>
-      </div>
     </main>
 
     <footer class="site-footer">
