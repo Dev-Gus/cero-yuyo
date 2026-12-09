@@ -2,7 +2,7 @@
 
 ## Dirección
 
-Sitio fuerte y directo, mobile first, con fotografías reales. Archivo Black latino WOFF2 autoalojado, preloaded y con font-display swap, exclusivamente en títulos. El cuerpo conserva la tipografía de sistema. Sin JavaScript cliente.
+Sitio fuerte y directo, mobile first, con fotografías reales. Archivo Black latino WOFF2 autoalojado, preloaded y con font-display swap, exclusivamente en títulos. El cuerpo conserva la tipografía de sistema. JavaScript mínimo, sin dependencias nuevas, para comparadores y revelados progresivos; todo el contenido y ambas fotos de cada pareja siguen disponibles sin JavaScript.
 
 ## Tokens y contraste
 
@@ -14,21 +14,23 @@ Los tokens están centralizados en `src/styles/global.css`:
 - Contraste amarillo/verde: **4,99:1**, superior al mínimo de 4,5:1.
 - Verde profundo `#163F22` para el proceso, con texto blanco y numerales verde pálido `#C5DBB9`.
 - Footer `#12351C`, un tono más oscuro que el cierre verde.
-- Contenedor máximo `70rem`, márgenes fluidos y radio compartido `1.25rem`.
+- Contenedor máximo `70rem`, márgenes fluidos y radio compartido `0.5rem` en fotos y hero. Botones de esquinas firmes (`0.25rem`), peso 800 y altura mínima `3.5rem`.
 
 El foco es verde sobre crema y crema sobre fondos verdes. Botones y enlaces de teléfono conservan objetivos táctiles de al menos 44px. El amarillo no se usa como texto sobre fondos claros.
 
 ## Composición y accesibilidad
 
 - Encabezado, marca de pasto, enlace de salto y navegación del footer conservados.
-- Hero verde: H1 blanco CERO / YUYO, dos líneas, tamaño fluido; subtítulo y línea de presupuesto suministrados. Foto completa de Gustavo, a la derecha desde 1024px y debajo en móvil, eager y fetchpriority high.
-- Cuatro tarjetas con imagen arriba, títulos fuertes y texto suministrado; dos columnas desde 768px y una debajo. Media 16/10, overflow hidden y radio compartido. Hover translateY(-2px) y sombra solo con hover disponible y sin preferencia de movimiento reducido.
+- Hero verde alineado a la izquierda: H1 blanco CERO / YUYO, dos líneas, tamaño fluido hasta `11rem`; subtítulo y línea de presupuesto suministrados, con el botón inmediatamente debajo. Foto completa de Gustavo, a la derecha desde 1024px y debajo en móvil, eager y fetchpriority high.
+- Títulos de sección de hasta `6rem`, espacio vertical fluido entre `4.5rem` y `9rem`, líneas finas y pequeños índices de sección. No se agregan textos comerciales.
+- Cuatro filas numeradas de servicios con títulos y texto suministrados; fotografía a la derecha desde 768px y debajo en móvil. Media 16/10 y radio compartido; sin tarjetas, sombras ni movimiento al pasar el puntero.
 - Corte: center top, scale(1.3), origen center top. Bordeado: 40% 55%, scale(1.15), origen 40% 55%. Poda: 55% 55%, scale(1.3), mismo origen. Solo encuadre CSS, sin recortes destructivos.
 - Desmalezado: las dos imágenes existentes de job4, lado a lado también en móvil, gap 0.25rem, etiquetas amarillas; posiciones 30% center y 55% center, sin zoom. Reutiliza los alt y las variantes WebP de la galería.
-- Proceso en banda verde profunda, con numerales grandes verde pálido. Contenido intacto.
-- Trabajos recientes sobre crema: cuatro parejas originales, fotos completas y etiquetas amarillas. Mantiene introducción, orden y descripciones vacías; un alt se ajustó para retirar una mención de servicio eliminada.
-- Quién soy sobre crema, con título grande y texto intacto. Cierre verde con botón amarillo y teléfono; footer más oscuro, con Sitio por Tacuara Lab.
+- Proceso en banda verde profunda: tres filas numeradas con separadores finos, título y explicación en columnas desde 768px. Contenido intacto.
+- Trabajos recientes sobre crema: cuatro parejas originales, dos comparadores por fila desde 768px y uno en móvil. Cada foto conserva su proporción completa, sin recorte ni estiramiento; el control revela la foto superpuesta con un separador. Range nativo con arrastre, flechas, Home/End, nombre accesible, porcentaje anunciado y foco visible. El gesto vertical sigue permitiendo desplazar la página. Sin JavaScript, las dos fotos se muestran juntas con sus etiquetas. Introducción, orden, alt y descripciones vacías intactos.
+- Quién soy sobre crema, con título grande y texto intacto. Cierre verde alineado a la izquierda con botón amarillo y teléfono; footer más oscuro, con Sitio por Tacuara Lab.
 - Astro Image genera WebP responsivos con width/height; todas las fotos salvo el hero tienen loading lazy.
+- Movimiento discreto: entrada del texto del hero (`600ms`, solo desplazamiento de `1rem`) y revelados al entrar en pantalla (`500ms`, opacidad y `1rem`). IntersectionObserver se desconecta de cada elemento al revelarlo. Las posiciones se leen en bloque antes de cambiar estilos. `prefers-reduced-motion` elimina animaciones y transiciones; cambiar la preferencia también revela todo. El foco de teclado revela su contenedor. Sin parallax.
 
 ## Contenido y contacto
 

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
 import LogoMark from '../components/LogoMark.astro';
 import PageHead from '../components/PageHead.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 import displayFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
@@ -38,7 +39,7 @@ const hasJobs = jobs.length > 0;
               src={site.heroImage.src}
               alt={site.heroImage.alt}
               widths={[320, 480, 640, 960, 1254]}
-              sizes="(min-width: 1280px) 464px, (min-width: 1024px) 40vw, (min-width: 480px) 81vw, calc(100vw - 5rem)"
+              sizes="(min-width: 1280px) 464px, (min-width: 1024px) 40vw, (min-width: 480px) 81vw, calc(100vw - 4.5rem)"
               format="webp"
               quality={80}
               loading="eager"
@@ -49,10 +50,14 @@ const hasJobs = jobs.length > 0;
         </section>
 
         <section id="que-hago" class="section services container" aria-labelledby="services-title">
-          <h2 id="services-title">{site.services.heading}</h2>
+          <div class="section-heading" data-reveal>
+            <h2 id="services-title">{site.services.heading}</h2>
+            <span class="section-index" aria-hidden="true">01 / 04</span>
+          </div>
           <ul class="service-list">
-            {site.services.items.map((item) => (
-              <li class="service-card">
+            {site.services.items.map((item, index) => (
+              <li class="service-row" data-reveal>
+                <span class="row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 {item.media.kind === 'photo' ? (
                   <div class:list={['service-media', `service-media-${item.media.crop}`]}>
                     <Image
@@ -61,7 +66,7 @@ const hasJobs = jobs.length > 0;
                       width={item.media.image.src.width}
                       height={item.media.image.src.height}
                       widths={[400, 640, 800, 1200]}
-                      sizes="(min-width: 1218px) 544px, (min-width: 768px) calc(46vw - 1rem), calc(100vw - 2rem)"
+                      sizes="(min-width: 1218px) 352px, (min-width: 768px) 30vw, calc(100vw - 2rem)"
                       format="webp"
                       quality={80}
                       loading="lazy"
@@ -78,7 +83,7 @@ const hasJobs = jobs.length > 0;
                           width={image.src.width}
                           height={image.src.height}
                           widths={[360, 540, 720, 1080]}
-                          sizes="(min-width: 1218px) 270px, (min-width: 768px) calc(23vw - 0.5rem), calc(50vw - 1rem)"
+                          sizes="(min-width: 1218px) 174px, (min-width: 768px) 15vw, calc(50vw - 1rem)"
                           format="webp"
                           quality={80}
                           loading="lazy"
@@ -100,10 +105,13 @@ const hasJobs = jobs.length > 0;
 
         <section id="como-trabajo" class="section process" aria-labelledby="process-title">
           <div class="container">
-          <h2 id="process-title">{site.process.heading}</h2>
+          <div class="section-heading" data-reveal>
+            <h2 id="process-title">{site.process.heading}</h2>
+            <span class="section-index" aria-hidden="true">02 / 04</span>
+          </div>
           <ol class="step-list">
             {site.process.steps.map((step) => (
-              <li>
+              <li data-reveal>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </li>
@@ -114,39 +122,16 @@ const hasJobs = jobs.length > 0;
 
         {hasJobs && (
           <section id="trabajos" class="section jobs container" aria-labelledby="jobs-title">
-            <h2 id="jobs-title">{site.jobsHeading}</h2>
-            <p class="jobs-intro">{site.jobsIntro}</p>
+            <div class="section-heading" data-reveal>
+              <h2 id="jobs-title">{site.jobsHeading}</h2>
+              <span class="section-index" aria-hidden="true">03 / 04</span>
+            </div>
+            <p class="jobs-intro" data-reveal>{site.jobsIntro}</p>
             <div class="job-list">
-              {jobs.map((job) => (
-                <div class="job">
-                  <div class="job-pair">
-                    <figure>
-                      <Image
-                        src={job.before.src}
-                        alt={job.before.alt}
-                        widths={[360, 540, 720, 1080, 1200].filter((width) => width <= job.before.src.width)}
-                        sizes="(min-width: 1218px) 544px, (min-width: 768px) calc(46vw - 1rem), (min-width: 400px) 92vw, calc(100vw - 2rem)"
-                        format="webp"
-                        quality={80}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption class="job-label">Antes</figcaption>
-                    </figure>
-                    <figure>
-                      <Image
-                        src={job.after.src}
-                        alt={job.after.alt}
-                        widths={[360, 540, 720, 1080, 1200].filter((width) => width <= job.after.src.width)}
-                        sizes="(min-width: 1218px) 544px, (min-width: 768px) calc(46vw - 1rem), (min-width: 400px) 92vw, calc(100vw - 2rem)"
-                        format="webp"
-                        quality={80}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption class="job-label">Después</figcaption>
-                    </figure>
-                  </div>
+              {jobs.map((job, index) => (
+                <div class="job" data-reveal>
+                  <span class="job-index section-index" aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(jobs.length).padStart(2, '0')}</span>
+                  <BeforeAfter job={job} index={index} />
                   {job.description && <p class="job-description">{job.description}</p>}
                 </div>
               ))}
@@ -155,16 +140,19 @@ const hasJobs = jobs.length > 0;
         )}
 
         <section id="quien-soy" class="section about container" aria-labelledby="about-title">
-          <h2 id="about-title">{site.about.heading}</h2>
-          <p>{site.about.text}</p>
+          <div class="section-heading" data-reveal>
+            <h2 id="about-title">{site.about.heading}</h2>
+            <span class="section-index" aria-hidden="true">04 / 04</span>
+          </div>
+          <p data-reveal>{site.about.text}</p>
         </section>
 
         <section class="contact" aria-labelledby="contact-title">
           <div class="container contact-inner">
-          <div class="contact-copy">
+          <div class="contact-copy" data-reveal>
             <h2 id="contact-title">{site.contact.heading}</h2>
           </div>
-          <div class="contact-action">
+          <div class="contact-action" data-reveal>
             <WhatsAppLink label={site.photoButton} />
             <WhatsAppLink label={site.contact.phone} variant="number" />
           </div>
@@ -192,5 +180,32 @@ const hasJobs = jobs.length > 0;
         <div class="footer-bottom"><p>{site.footer.copyright}</p><small>{site.footer.credit}</small></div>
       </div>
     </footer>
+    <script>
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            target.removeAttribute('data-reveal-pending');
+            observer.unobserve(target);
+          });
+        }, { threshold: 0.08 });
+        // Read positions before changing styles to avoid repeated layout work.
+        const belowFold = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
+          .filter(element => element.getBoundingClientRect().top >= innerHeight);
+        belowFold.forEach((element) => {
+          element.setAttribute('data-reveal-pending', '');
+          observer.observe(element);
+        });
+        const revealAll = () => {
+          document.querySelectorAll('[data-reveal-pending]').forEach(element => element.removeAttribute('data-reveal-pending'));
+          observer.disconnect();
+        };
+        motion.addEventListener('change', revealAll, { once: true });
+        document.addEventListener('focusin', (event) => {
+          if (event.target instanceof Element) event.target.closest('[data-reveal-pending]')?.removeAttribute('data-reveal-pending');
+        });
+      }
+    </script>
   </body>
 </html>

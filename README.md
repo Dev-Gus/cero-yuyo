@@ -41,13 +41,14 @@ La conexión Git de Cloudflare usa este repositorio. Para un despliegue manual a
 
 ## Alcance actual
 
-Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`), sin JavaScript cliente. Archivo Black se sirve localmente como WOFF2 latino, con preload y font-display swap, solo para títulos; el cuerpo mantiene la fuente de sistema. La página incluye servicios, proceso, presentación de Gustavo y contacto exclusivo por WhatsApp.
+Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`). La home usa JavaScript mínimo sin dependencias nuevas para los comparadores antes/después y revelados progresivos; la 404 no usa JavaScript cliente. Archivo Black se sirve localmente como WOFF2 latino, con preload y font-display swap, solo para títulos; el cuerpo mantiene la fuente de sistema. La página incluye servicios, proceso, presentación de Gustavo y contacto exclusivo por WhatsApp.
 
 - Texto y tipos: `src/data/site.ts`.
 - Enlace compartido de WhatsApp: `src/lib/whatsapp.ts` y `src/components/WhatsAppLink.astro`.
 - Paleta, tipografía y medidas: `src/styles/global.css`; decisiones documentadas en `DESIGN.md`.
 - `heroImage` es opcional; si no existe, no se genera una imagen ni un contenedor vacío.
 - `jobs` contiene los pares reales trabajo1, trabajo3, trabajo6 y trabajo8, en ese orden. Trabajos y su enlace del footer solo se generan si hay al menos una pareja completa.
+- `src/components/BeforeAfter.astro` conserva ambas imágenes y agrega un range nativo para comparar con arrastre o teclado. Sin JavaScript muestra las dos fotos; el control permanece oculto y deshabilitado. El movimiento respeta `prefers-reduced-motion`, y el contenido se muestra completo sin JavaScript.
 - `noindex` sigue activo hasta que el contador responda si hace falta registrarse antes de publicitar. El único interruptor está documentado abajo.
 - La cabecera compartida incluye canonical, Open Graph, Twitter y un bloque JSON-LD LocalBusiness con los cuatro servicios actuales. No hay analítica.
 

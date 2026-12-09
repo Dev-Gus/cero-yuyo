@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import type { Job } from '../data/site';
+
+interface Props { job: Job; index: number; }
+const { job, index } = Astro.props;
+---
+
+<div class="comparison" data-comparison>
+  <div class="comparison-images">
+    {[{ image: job.before, label: 'Antes', position: 'before' }, { image: job.after, label: 'Después', position: 'after' }].map(({ image, label, position }) => (
+      <figure class={`comparison-${position}`}>
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={[360, 540, 720, 1080, 1200].filter((width) => width <= image.src.width)}
+          sizes="(min-width: 1218px) 544px, (min-width: 768px) calc(46vw - 1rem), calc(100vw - 2rem)"
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="job-label">{label}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="comparison-divider" aria-hidden="true"><span>↔</span></div>
+  <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label={`Comparar antes y después del trabajo ${index + 1}`} aria-valuetext="50% antes, 50% después" disabled />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-comparison]').forEach((comparison) => {
+    const range = comparison.querySelector<HTMLInputElement>('input');
+    if (!range) return;
+    const update = () => {
+      comparison.style.setProperty('--split', `${range.value}%`);
+      range.setAttribute('aria-valuetext', `${range.value}% antes, ${100 - Number(range.value)}% después`);
+    };
+    range.addEventListener('input', update);
+    update();
+    range.disabled = false;
+    comparison.dataset.enhanced = '';
+  });
+</script>
