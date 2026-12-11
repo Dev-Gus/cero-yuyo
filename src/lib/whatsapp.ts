@@ -1,5 +1,5 @@
 import { site } from '../data/site';
 
-export function whatsappUrl(): string {
-  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
+export function whatsappUrl(message = site.whatsapp.message): string {
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
 }

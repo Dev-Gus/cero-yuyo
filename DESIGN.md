@@ -2,7 +2,7 @@
 
 ## Dirección
 
-Sitio fuerte y directo, mobile first, con fotografías reales. Archivo Black latino WOFF2 autoalojado, preloaded y con font-display swap, exclusivamente en títulos. El cuerpo conserva la tipografía de sistema. JavaScript mínimo, sin dependencias nuevas, para comparadores y revelados progresivos; todo el contenido y ambas fotos de cada pareja siguen disponibles sin JavaScript.
+Sitio fuerte y directo, mobile first, con fotografías reales. Archivo Black latino WOFF2 autoalojado, preloaded y con font-display swap, exclusivamente en títulos. El cuerpo conserva la tipografía de sistema. JavaScript mínimo, sin dependencias nuevas, para formulario, comparadores y revelados progresivos; todo el contenido y ambas fotos de cada pareja siguen disponibles sin JavaScript.
 
 ## Tokens y contraste
 
@@ -35,6 +35,12 @@ El foco es verde sobre crema y crema sobre fondos verdes. Botones y enlaces de t
 ## Contenido y contacto
 
 Texto y tipos en `src/data/site.ts`. Cuatro servicios actuales compartidos con el catálogo JSON-LD. `src/lib/whatsapp.ts` construye el enlace único; número y mensaje se conservan. Fotografías originales privadas e ignoradas; solo copias WebP sin metadata se publican. La lavanda aparece exclusivamente en servicios, sin leyenda ni referencia a clientes.
+
+## Formulario de presupuesto
+
+Antes del cierre verde, sobre crema, con el mismo título grande, separador fino e índice `05 / 05`. Las secciones anteriores actualizan su denominador a 05. Contenido del formulario de hasta 52rem, alineado a la derecha en escritorio; dos columnas desde 768px, una en móvil y Mensaje a todo el ancho. Etiquetas siempre visibles, obligatoriedad explícita, campos con borde verde de 2px y altura mínima de 56px; tipografía de sistema de 16px o más. Foco visible verde, errores asociados por `aria-describedby` y `aria-invalid`, además de borde discontinuo. El botón de envío es verde; el amarillo se reserva para la continuación por WhatsApp. Sin animación del formulario.
+
+Nombre, Teléfono, Servicio y Barrio o zona obligatorios; Mensaje opcional. Los campos usan `content-visibility: auto` con tamaño intrínseco estimado para diferir su renderizado fuera de pantalla; hCaptcha permanece fuera de ese contenedor. hCaptcha compacto, en español y cargado al interactuar, únicamente cuando ambas claves públicas están configuradas. Estado anunciado mediante región viva; envío en curso deshabilita el botón y marca el formulario ocupado. El éxito oculta el formulario, enfoca su título y ofrece continuar por WhatsApp con el texto enviado. Errores y configuración incompleta ofrecen el enlace alternativo. Sin JavaScript se explica la alternativa y el envío permanece deshabilitado. Los botones y el cierre existentes permanecen intactos. Configuración y tratamiento de datos documentados en README.md; no se guarda información en el navegador.
 
 ## Indexación
 

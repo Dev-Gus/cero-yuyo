@@ -41,7 +41,7 @@ La conexión Git de Cloudflare usa este repositorio. Para un despliegue manual a
 
 ## Alcance actual
 
-Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`). La home usa JavaScript mínimo sin dependencias nuevas para los comparadores antes/después y revelados progresivos; la 404 no usa JavaScript cliente. Archivo Black se sirve localmente como WOFF2 latino, con preload y font-display swap, solo para títulos; el cuerpo mantiene la fuente de sistema. La página incluye servicios, proceso, presentación de Gustavo y contacto exclusivo por WhatsApp.
+Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`). La home usa JavaScript mínimo sin dependencias nuevas para el formulario, los comparadores antes/después y revelados progresivos; la 404 no usa JavaScript cliente. Archivo Black se sirve localmente como WOFF2 latino, con preload y font-display swap, solo para títulos; el cuerpo mantiene la fuente de sistema. La página incluye servicios, proceso, presentación de Gustavo, formulario de presupuesto y contacto por WhatsApp.
 
 - Texto y tipos: `src/data/site.ts`.
 - Enlace compartido de WhatsApp: `src/lib/whatsapp.ts` y `src/components/WhatsAppLink.astro`.
@@ -53,6 +53,30 @@ Existen `/` y la página 404, en español (`lang="es"`, Open Graph `es_UY`). La 
 - La cabecera compartida incluye canonical, Open Graph, Twitter y un bloque JSON-LD LocalBusiness con los cuatro servicios actuales. No hay analítica.
 
 Los archivos locales de verificación se guardan en `.qa/`, ignorado por Git. Lighthouse se ejecuta como herramienta temporal, sin modificar las dependencias del proyecto.
+
+## Configurar el formulario de presupuesto (Task 4)
+
+Las dos claves públicas se configuran **solo en `src/data/quote.ts`, objeto `quoteConfig`**:
+
+```ts
+export const quoteConfig = {
+  web3formsKey: 'REPLACE_WITH_WEB3FORMS_KEY',
+  hcaptchaSiteKey: 'REPLACE_WITH_HCAPTCHA_SITE_KEY',
+};
+```
+
+1. Creá y verificá un formulario propio de Cero Yuyo en [Web3Forms](https://web3forms.com/#start), asociado al correo de destino del negocio. Reemplazá `quoteConfig.web3formsKey` por su access key real. No uses una clave de Tacuara Lab ni credenciales de prueba.
+2. Reemplazá `quoteConfig.hcaptchaSiteKey` por la clave pública compatible con ese formulario. Para el plan gratuito, la [documentación de Web3Forms sobre la integración manual de hCaptcha](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha#manual-setup) indica `50b2fe65-b00b-4b9e-ad62-3ba471098be2`. Una clave propia requiere un plan compatible y su secret configurado en Web3Forms; nunca guardes secretos en el repositorio.
+3. En el dashboard de Web3Forms, abrí ese formulario y habilitá **hCaptcha** para exigir su verificación también del lado del proveedor. Configurá allí el correo de destino; el sitio no publica esa dirección. Las claves anteriores se incluyen en el HTML y son públicas.
+4. Ejecutá `npm run build` y `npm run check`. Los cambios requieren un nuevo build para tener efecto. Verificá posteriormente la entrega al correo con autorización del dueño; esta tarea no envió solicitudes reales ni accedió al hosting o a dashboards.
+
+Los placeholders, valores vacíos o claves con formato inválido bloquean el envío y la carga de hCaptcha; se muestra un aviso con alternativa por WhatsApp, nunca un éxito. Con configuración válida, hCaptcha se carga en la primera interacción (foco, puntero o intento de envío), nunca al abrir la página. Se envía FormData por HTTPS a `https://api.web3forms.com/submit` después de validar los campos y obtener un token. La clave con formato correcto todavía debe ser aceptada por el proveedor: el cliente no puede comprobar su vigencia por adelantado.
+
+Los primeros cuatro campos son obligatorios y Mensaje es opcional. El teléfono admite de 7 a 15 dígitos con separadores habituales; los textos permiten 150 caracteres y Mensaje 2000. `Otro` permite describir una consulta, sin agregar un servicio al catálogo. Hay honeypot y bloqueo de duplicados durante el envío y después del éxito. Un rechazo, error de red, respuesta inválida o espera superior a 20 segundos conserva los datos y ofrece reintentar; cada intento consume el token y exige uno nuevo.
+
+Solo una respuesta HTTP correcta con `success: true` reemplaza el formulario y enfoca el título de éxito. No confirma un precio ni un trabajo, ni garantiza la recepción en la bandeja de entrada. El botón de continuación abre WhatsApp únicamente al hacer clic, con `Hola, quiero pedir un presupuesto.` seguido de los valores enviados, manteniendo acentos y saltos de línea. Los botones de WhatsApp existentes conservan su mensaje. Sin JavaScript, el envío queda deshabilitado y WhatsApp sigue disponible.
+
+La nota visible explica el tratamiento por Web3Forms y la carga de hCaptcha. El sitio no guarda solicitudes en almacenamiento local ni agrega analítica. Código: `src/components/RequestForm.astro`, `src/lib/request-form-client.ts`; campos e introducción de WhatsApp: `src/data/quote.ts`. Las comprobaciones locales con proveedores simulados y Lighthouse se registran en Status de PROJECT.md y en `.qa/`, sin solicitudes reales.
 
 ## URL pública e indexación
 

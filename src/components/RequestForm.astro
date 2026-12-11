@@ -1,0 +1,92 @@
+---
+import { quoteConfig, quoteFields, quoteIntro } from '../data/quote';
+import { site } from '../data/site';
+import { configuredKey } from '../lib/quote';
+import { whatsappUrl } from '../lib/whatsapp';
+import ChatIcon from './ChatIcon.astro';
+
+const configured = configuredKey(quoteConfig.web3formsKey) && configuredKey(quoteConfig.hcaptchaSiteKey);
+---
+
+<section id="presupuesto" class="section request-tool container" data-request-tool aria-labelledby="request-title">
+  <div class="section-heading">
+    <h2 id="request-title">Pedí un presupuesto</h2>
+    <span class="section-index" aria-hidden="true">05 / 05</span>
+  </div>
+  <p class="request-intro">Contame qué necesitás y en qué barrio o zona de Tacuarembó. También podés mandarme una foto por WhatsApp.</p>
+  <noscript><p>Para enviar el formulario, activá JavaScript. También podés escribirme por WhatsApp en el cierre de esta página.</p></noscript>
+  <form action="https://api.web3forms.com/submit" method="POST" data-request-form
+    data-whatsapp={site.whatsapp.number} data-whatsapp-intro={quoteIntro}
+    aria-labelledby="request-title" aria-describedby="request-privacy">
+    <input type="hidden" name="access_key" value={quoteConfig.web3formsKey} />
+    <input type="hidden" name="subject" value="Solicitud de presupuesto — Cero Yuyo" />
+    <input type="hidden" name="from_name" value={site.name} />
+    <input type="checkbox" name="botcheck" hidden aria-hidden="true" tabindex="-1" autocomplete="off" />
+    <div class="request-fields">
+      {quoteFields.map(field => {
+        const id = `request-${field.id}`;
+        const attrs = { id, name: `request_${field.id}`, required: field.required,
+          'aria-describedby': `${id}-error`, 'data-request-field': '',
+          'data-label': field.label, 'data-type': field.type };
+        return <div class:list={['request-field', { 'request-wide': field.type === 'textarea' }]}>
+          <label for={id}>{field.label} <span>({field.required ? 'obligatorio' : 'opcional'})</span></label>
+          {field.type === 'select' ? <select {...attrs}>
+            <option value="">Elegí un servicio</option>
+            {field.options.map(option => <option value={option}>{option}</option>)}
+          </select> : field.type === 'textarea' ? <textarea {...attrs} rows="4" maxlength="2000"></textarea>
+            : <input {...attrs} type={field.type} maxlength="150"
+                autocomplete={field.type === 'tel' ? 'tel' : field.id === 'name' ? 'name' : undefined} />}
+          <p id={`${id}-error`} class="request-field-error" hidden></p>
+        </div>;
+      })}
+    </div>
+    <div class="request-captcha"><div data-request-captcha data-sitekey={quoteConfig.hcaptchaSiteKey} hidden></div></div>
+    <p id="request-privacy" class="request-privacy">Web3Forms procesa estos datos para enviármelos por correo. hCaptcha se carga cuando interactuás con el formulario para evitar spam. No incluyas información sensible.</p>
+    <button class="button" type="submit" disabled>Enviar solicitud de presupuesto</button>
+  </form>
+  <div data-request-success hidden>
+    <h3 tabindex="-1">Solicitud enviada</h3>
+    <p>Tu solicitud fue enviada. Podés continuar por WhatsApp y mandarme una foto del terreno.</p>
+    <a class="button whatsapp-button" href={whatsappUrl(quoteIntro)} target="_blank" rel="noopener noreferrer"><ChatIcon />Continuar por WhatsApp</a>
+  </div>
+  <p class="request-status" data-request-status role="status" aria-live="polite" aria-atomic="true">{!configured && 'El formulario todavía no está habilitado. Escribime por WhatsApp para pedir tu presupuesto.'}</p>
+  <p data-request-fallback hidden={configured}><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a></p>
+</section>
+
+<script>
+  import '../lib/request-form-client';
+</script>
+
+<style>
+  .request-tool { padding-top: 0; }
+  .section-heading { flex-wrap: wrap; }
+  .request-intro { max-width: 60ch; margin-bottom: 2rem; }
+  form, [data-request-success] { max-width: 52rem; margin-left: auto; }
+  .request-fields {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem;
+    content-visibility: auto; contain-intrinsic-size: auto 40rem;
+  }
+  .request-field { min-width: 0; }
+  label { display: block; margin-bottom: 0.5rem; font-weight: 750; }
+  label span { font-size: 0.875rem; font-weight: 400; }
+  input:not([type='hidden'], [type='checkbox']), select, textarea {
+    display: block; width: 100%; min-height: 3.5rem; padding: 0.75rem;
+    border: 2px solid var(--color-primary); border-radius: 0.25rem;
+    background: var(--color-background); color: var(--color-text); font: inherit;
+  }
+  textarea { resize: vertical; }
+  .request-field-error { margin-top: 0.5rem; font-weight: 700; }
+  [aria-invalid='true'] { border-style: dashed !important; }
+  .request-captcha { margin-top: 1.5rem; }
+  .request-privacy { margin-block: 1.5rem; font-size: 0.875rem; }
+  .request-status:not(:empty), [data-request-fallback], [data-request-success] p { margin-top: 1.5rem; }
+  [data-request-fallback] a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-primary); }
+  [data-request-success] .button { margin-top: 1.5rem; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  @media (min-width: 48rem) {
+    .request-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); contain-intrinsic-size: auto 26rem; }
+    .request-wide { grid-column: 1 / -1; }
+  }
+  @media (max-width: 29.999rem) { .button { width: 100%; } }
+</style>

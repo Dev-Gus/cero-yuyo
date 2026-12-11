@@ -4,6 +4,7 @@ import WhatsAppLink from '../components/WhatsAppLink.astro';
 import LogoMark from '../components/LogoMark.astro';
 import PageHead from '../components/PageHead.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 import displayFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
@@ -52,7 +53,7 @@ const hasJobs = jobs.length > 0;
         <section id="que-hago" class="section services container" aria-labelledby="services-title">
           <div class="section-heading" data-reveal>
             <h2 id="services-title">{site.services.heading}</h2>
-            <span class="section-index" aria-hidden="true">01 / 04</span>
+            <span class="section-index" aria-hidden="true">01 / 05</span>
           </div>
           <ul class="service-list">
             {site.services.items.map((item, index) => (
@@ -107,7 +108,7 @@ const hasJobs = jobs.length > 0;
           <div class="container">
           <div class="section-heading" data-reveal>
             <h2 id="process-title">{site.process.heading}</h2>
-            <span class="section-index" aria-hidden="true">02 / 04</span>
+            <span class="section-index" aria-hidden="true">02 / 05</span>
           </div>
           <ol class="step-list">
             {site.process.steps.map((step) => (
@@ -124,7 +125,7 @@ const hasJobs = jobs.length > 0;
           <section id="trabajos" class="section jobs container" aria-labelledby="jobs-title">
             <div class="section-heading" data-reveal>
               <h2 id="jobs-title">{site.jobsHeading}</h2>
-              <span class="section-index" aria-hidden="true">03 / 04</span>
+              <span class="section-index" aria-hidden="true">03 / 05</span>
             </div>
             <p class="jobs-intro" data-reveal>{site.jobsIntro}</p>
             <div class="job-list">
@@ -142,10 +143,12 @@ const hasJobs = jobs.length > 0;
         <section id="quien-soy" class="section about container" aria-labelledby="about-title">
           <div class="section-heading" data-reveal>
             <h2 id="about-title">{site.about.heading}</h2>
-            <span class="section-index" aria-hidden="true">04 / 04</span>
+            <span class="section-index" aria-hidden="true">04 / 05</span>
           </div>
           <p data-reveal>{site.about.text}</p>
         </section>
+
+        <RequestForm />
 
         <section class="contact" aria-labelledby="contact-title">
           <div class="container contact-inner">
